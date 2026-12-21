@@ -5,12 +5,12 @@ export const workItems = [
   {
     id: "docuauto",
     whenHighlight: { en: "In production", es: "En producción" },
-    when: { en: "8 months", es: "8 meses" },
+    when: { en: "Feb 2026 → now", es: "Feb 2026 → hoy" },
     title: "DocuAuto",
     url: "https://www.docuauto.com",
     description: {
-      en: "A vehicle maintenance SaaS I built on my own: product, database, backend, frontend, payments and deploy. Users and fleet managers keep track of vehicles, maintenance, expenses, documents and **verified public reports**, with **recurring subscriptions** through MercadoPago.",
-      es: "Un SaaS de mantenimiento vehicular que construí solo: producto, base de datos, backend, frontend, pagos y deploy. Usuarios y gestores de flota llevan vehículos, mantenimientos, gastos, documentos y **reportes públicos verificados**, con **suscripciones recurrentes** vía MercadoPago.",
+      en: "A vehicle maintenance SaaS I built on my own: product, database, backend, frontend, payments and deploy. Users and fleet managers keep track of vehicles, maintenance, expenses, documents and **shareable public reports**, with **recurring subscriptions** through MercadoPago.",
+      es: "Un SaaS de mantenimiento vehicular que construí solo: producto, base de datos, backend, frontend, pagos y deploy. Usuarios y gestores de flota llevan vehículos, mantenimientos, gastos, documentos y **reportes públicos para compartir**, con **suscripciones recurrentes** vía MercadoPago.",
     },
     where: {
       en: ["Own product", "Next.js · Supabase"],
@@ -18,20 +18,20 @@ export const workItems = [
     },
     featured: {
       metrics: [
-        { value: 42000, prefix: "~", label: { en: "Lines of TypeScript", es: "Líneas de TypeScript" } },
-        { value: 48, label: { en: "Routes", es: "Rutas" } },
-        { value: 31, label: { en: "Migrations", es: "Migraciones" } },
-        { value: 27, label: { en: "RLS policies", es: "Políticas RLS" } },
-        { value: 808, label: { en: "Automated tests", es: "Tests automáticos" } },
+        { value: 47000, prefix: "~", label: { en: "Lines of TypeScript", es: "Líneas de TypeScript" } },
+        { value: 43, label: { en: "Routes", es: "Rutas" } },
+        { value: 55, label: { en: "Migrations", es: "Migraciones" } },
+        { value: 31, label: { en: "RLS policies", es: "Políticas RLS" } },
+        { value: 1413, label: { en: "Automated tests", es: "Tests automáticos" } },
       ],
       gallery: [
         {
-          src: `${CLOUDINARY}/f_auto,q_auto,w_1400/v1786996819/image_dirhqj.jpg`,
+          src: "/docuauto-landing.webp",
           width: 1600,
           height: 870,
           alt: {
-            en: "DocuAuto landing page: when was your last service?",
-            es: "Landing de DocuAuto: ¿Cuándo fue el último service?",
+            en: "DocuAuto landing page: maintenance for your car or fleet, all in one place",
+            es: "Landing de DocuAuto: el mantenimiento de tu auto o tu flota, en un solo lugar",
           },
           caption: { en: "Landing page", es: "Landing" },
         },
