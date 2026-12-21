@@ -55,6 +55,14 @@ const Projects = () => {
                 <p className="project-description">
                   <Emphasis text={project.description[language]} />
                 </p>
+                {project.partner && (
+                  <p className="project-partner">
+                    {t.projects.partner}{" "}
+                    <a href={project.partner.url} {...EXTERNAL_LINK}>
+                      {project.partner.name}
+                    </a>
+                  </p>
+                )}
                 <p className="project-stack">{project.stack.join(" · ")}</p>
               </div>
             </li>

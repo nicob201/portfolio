@@ -1,5 +1,5 @@
 // Projects, NEWEST FIRST: add new ones at the top. The section shows four per page,
-// so page 1 always holds the latest ones.
+// so page 1 always holds the latest ones. Exception: No caigas sits second on purpose.
 // Thumbnails are cropped to 2:1 from the top, the same ratio the cards show.
 // **text** in descriptions is highlighted in gold.
 const THUMBNAIL = "https://res.cloudinary.com/dl73hi4ir/image/upload/c_fill,g_north,w_800,h_400,f_auto,q_auto";
@@ -16,6 +16,19 @@ const projectsData = [
       es: "Convierte un Android viejo en un display de escritorio: reloj, clima, actividad de GitHub, uso de Claude y fotos, alimentado por tu Mac. **Sin cuentas ni nube**, con pairing por adb y conexión cifrada con certificado fijado.",
     },
     stack: ["Python", "Kotlin", "Android", "JavaScript", "adb"],
+  },
+  {
+    id: "no-caigas",
+    title: "No caigas",
+    tag: { en: "AWS hackathon", es: "Hackathon AWS" },
+    url: "https://main.d3kq16olu307xn.amplifyapp.com/",
+    image: "/no-caigas.webp",
+    description: {
+      en: "A web game that teaches older adults to spot message scams: two numbers claim to be your grandson and **one of them is lying**. You type your own question and an AI answers as both. I built the AWS backend, the levels, and the AI prompts and safety checks. Our entry for the AWS desde Cero hackathon.",
+      es: "Un juego web que enseña a personas mayores a reconocer estafas por mensaje: dos números dicen ser tu nieto y **uno miente**. Escribís tu propia pregunta y una IA contesta por los dos. Hice el backend en AWS, los niveles, y los prompts y controles de la IA. Participamos con él en el Hackathon AWS desde Cero.",
+    },
+    partner: { name: "Paula Kunning", url: "https://github.com/paulakunning" },
+    stack: ["React", "TypeScript", "AWS Amplify", "Lambda", "DynamoDB", "Bedrock"],
   },
   {
     id: "coronateonline",
