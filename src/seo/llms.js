@@ -48,7 +48,8 @@ const educationEntry = ({ title, school, start, end, link, linkKind }) =>
   `- ${text(title)}, ${school}, ${formatPeriod(start, end, LANGUAGE)} ([${t.education[linkKind]}](${link}))`;
 
 export const renderLlmsTxt = () => {
-  const { email, linkedin, github, whatsapp, resumeUrl } = contactData;
+  // No WhatsApp on purpose: see Contact.jsx
+  const { email, linkedin, github, resumeUrl } = contactData;
 
   const blocks = [
     "# Nicolás Boscasso",
@@ -69,7 +70,6 @@ export const renderLlmsTxt = () => {
       `- Email: ${email}`,
       `- [LinkedIn](${linkedin.url})`,
       `- [GitHub](${github.url})`,
-      `- [WhatsApp](${whatsapp.url})`,
       `- [${t.contact.resume} (PDF)](${resumeUrl[LANGUAGE]})`,
     ].join("\n"),
     "## Pages",

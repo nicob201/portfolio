@@ -2,17 +2,20 @@ import "./contact.scss";
 import SectionHeader from "../../common/SectionHeader";
 import { useLanguage } from "../../../context/useLanguage";
 import { useCopyToClipboard } from "../../../hooks/useCopyToClipboard";
+import { useHydrated } from "../../../hooks/useHydrated";
 import { contactData } from "../../../data/contactData";
 import { EXTERNAL_LINK } from "../../../utils/links";
 
 const Contact = () => {
   const { language, t } = useLanguage();
   const { status, copy } = useCopyToClipboard(contactData.email);
+  const hydrated = useHydrated();
 
   const channels = [
     { name: "LinkedIn", ...contactData.linkedin },
     { name: "GitHub", ...contactData.github },
-    { name: "WhatsApp", ...contactData.whatsapp },
+    // Personal number: left out of the prerendered HTML so simple scrapers don't pick it up
+    ...(hydrated ? [{ name: "WhatsApp", ...contactData.whatsapp }] : []),
     { name: t.contact.resume, url: contactData.resumeUrl[language], handle: t.contact.resumeHandle },
   ];
 
