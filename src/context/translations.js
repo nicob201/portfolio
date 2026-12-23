@@ -1,6 +1,11 @@
 // Interface strings. Section content lives in each section's *Data.js file.
 export const translations = {
   en: {
+    meta: {
+      title: "Nicolas Boscasso — Full-Stack Developer",
+      description:
+        "Full-stack developer based in Córdoba, Argentina. I build production web apps with React, Next.js, Node.js and PostgreSQL. English C2. Open to remote roles.",
+    },
     navbar: {
       write: "Write to me",
       language: "Language",
@@ -73,6 +78,11 @@ export const translations = {
     },
   },
   es: {
+    meta: {
+      title: "Nicolás Boscasso — Desarrollador Full-Stack",
+      description:
+        "Desarrollador full-stack de Córdoba, Argentina. Construyo aplicaciones web en producción con React, Next.js, Node.js y PostgreSQL. Inglés C2. Disponible para trabajo remoto.",
+    },
     navbar: {
       write: "Escribime",
       language: "Idioma",

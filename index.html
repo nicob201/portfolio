@@ -4,42 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#160C28" />
+    <script>
+      // The root is the English page. Send Spanish speakers to /es before anything paints:
+      // ?lang= wins, then the last language they picked, then the browser's.
+      (function () {
+        var base = "%BASE_URL%";
+        if (location.pathname.replace(/\/$/, "") + "/" !== base) return;
+        var language = new URLSearchParams(location.search).get("lang");
+        if (language !== "en" && language !== "es") {
+          try {
+            language = localStorage.getItem("language");
+          } catch (error) {
+            language = null;
+          }
+        }
+        if (language !== "en" && language !== "es") {
+          language = (navigator.language || "").toLowerCase().slice(0, 2);
+        }
+        if (language === "es") location.replace(base + "es" + location.search + location.hash);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Anta&family=Caveat:wght@600&family=Geist+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"
     />
-    <title>Nicolas Boscasso — Full-Stack Developer</title>
-    <meta
-      name="description"
-      content="Full-stack developer based in Córdoba, Argentina. I build production web apps with React, Next.js, Node.js and PostgreSQL. English C2. Open to remote roles."
-    />
+    <!-- Title, description, canonical and social tags come from src/seo/Head.jsx -->
+    <!--head-->
     <meta name="author" content="Nicolas Boscasso" />
-    <link rel="canonical" href="https://nicolas-boscasso.vercel.app/" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nicolas-boscasso.vercel.app/" />
-    <meta property="og:title" content="Nicolas Boscasso — Full-Stack Developer" />
-    <meta
-      property="og:description"
-      content="Full-stack developer based in Córdoba, Argentina. I build production web apps with React, Next.js, Node.js and PostgreSQL. English C2. Open to remote roles."
-    />
-    <meta
-      property="og:image"
-      content="https://res.cloudinary.com/dl73hi4ir/image/upload/c_fill,g_face,w_1200,h_630,q_auto,f_auto/v1731873474/20240423_170639_1_qji49v.jpg"
-    />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nicolas Boscasso — Full-Stack Developer" />
-    <meta
-      name="twitter:description"
-      content="Full-stack developer based in Córdoba, Argentina. I build production web apps with React, Next.js, Node.js and PostgreSQL. English C2. Open to remote roles."
-    />
-    <meta
-      name="twitter:image"
-      content="https://res.cloudinary.com/dl73hi4ir/image/upload/c_fill,g_face,w_1200,h_630,q_auto,f_auto/v1731873474/20240423_170639_1_qji49v.jpg"
-    />
 
     <link rel="icon" href="https://res.cloudinary.com/dl73hi4ir/image/upload/v1731873946/cropped-android-chrome-512x512-1_hj44el.png" />
   </head>

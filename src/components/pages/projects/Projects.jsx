@@ -31,12 +31,15 @@ const Projects = () => {
     >
       <SectionHeader id="proyectos-titulo" title={t.projects.title} note={t.projects.note} />
 
+      {/* Every project is in the HTML, so crawlers and AI agents can read the ones on other
+          pages. A class and not the `hidden` attribute, which text extractors tend to drop. */}
       <ul className="projects-grid hatch">
-        {items.map((project) => {
+        {projectsData.map((project) => {
           const title = localize(project.title, language);
+          const offPage = !items.includes(project);
 
           return (
-            <li key={project.id} className="project-card">
+            <li key={project.id} className={`project-card${offPage ? " project-card--off-page" : ""}`}>
               <img
                 src={project.image}
                 alt={`${t.projects.screenshot} ${title}`}
