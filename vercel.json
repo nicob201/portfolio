@@ -1,10 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "query", "key": "lang", "value": "es" }],
+      "destination": "/es",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/v1", "destination": "/v1/index.html" },
     { "source": "/v1/", "destination": "/v1/index.html" },
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
+    { "source": "/es", "destination": "/es/index.html" },
+    { "source": "/es/", "destination": "/es/index.html" }
   ]
 }

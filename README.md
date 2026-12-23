@@ -15,7 +15,8 @@ Portfolio personal desarrollado con **React + Vite**.
 ## Características
 
 - Diseño oscuro y responsive, desde 360 px de ancho
-- Bilingüe ES / EN con `Context API`: el idioma sale de `?lang=`, de `localStorage` o del navegador
+- Bilingüe ES / EN: inglés en `/` y español en `/es`. La raíz redirige a `/es` según `?lang=`, `localStorage` o el idioma del navegador
+- HTML prerenderizado en el build, legible sin JavaScript para buscadores y agentes de IA, más `llms.txt`, `robots.txt` y `sitemap.xml`
 - Hora local de Córdoba en la barra y en el footer
 - Línea de tiempo de estudios con eje fijo (`timelineRange` en `educationData.js`)
 - Versiones anteriores del portfolio accesibles desde el footer
@@ -24,7 +25,7 @@ Portfolio personal desarrollado con **React + Vite**.
 
 | Sección | Archivo |
 | --- | --- |
-| Textos de la interfaz | `src/context/translations.js` |
+| Textos de la interfaz, título y descripción de cada idioma | `src/context/translations.js` |
 | Mail, redes y CV | `src/data/contactData.js` |
 | Trabajo | `src/components/pages/work/workData.js` |
 | Proyectos | `src/components/pages/projects/projectsData.js` |
@@ -34,6 +35,12 @@ Portfolio personal desarrollado con **React + Vite**.
 En las descripciones, `**texto**` se muestra destacado.
 
 Los proyectos van **del más nuevo al más viejo**: agregá los nuevos arriba de todo en `projectsData.js`. La sección muestra 4 por página y el paginado aparece solo cuando hay más de 4.
+
+## Prerender
+
+`vite build` corre `vite-plugin-prerender.js`, que renderiza la app una vez por idioma y escribe `dist/index.html`, `dist/es/index.html` y `dist/llms.txt` a partir de los mismos archivos de datos. En el navegador, React hidrata ese HTML.
+
+Lo que dependa de la fecha o del navegador no puede calcularse en el primer render, porque no coincidiría con el HTML del build: usá `useHydrated` o un efecto.
 
 ## Instalación
 
@@ -69,7 +76,7 @@ cd ../portfolio-v2 && npm install && npx vite build --base=/v2/ --outDir ../port
 ```
 
 Después:
-- agregar `/v2` y `/v2/` en `vercel.json`, antes de la regla general
+- agregar a los `rewrites` de `vercel.json`: `/v2` y `/v2/` hacia `/v2/index.html`, `/v2/es` y `/v2/es/` hacia `/v2/es/index.html`
 - sumar la entrada a `versionsData.js`
 - ignorar `public/v2` en `eslint.config.js`
 

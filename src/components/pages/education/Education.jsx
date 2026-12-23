@@ -3,6 +3,7 @@ import SectionHeader from "../../common/SectionHeader";
 import educationItems, { timelineRange } from "./educationData";
 import { barPosition, todayPosition, formatPeriod } from "./timeline";
 import { useLanguage } from "../../../context/useLanguage";
+import { useHydrated } from "../../../hooks/useHydrated";
 import { EXTERNAL_LINK, localize } from "../../../utils/links";
 
 const years = Array.from(
@@ -12,7 +13,7 @@ const years = Array.from(
 
 const Education = () => {
   const { language, t } = useLanguage();
-  const today = todayPosition(timelineRange);
+  const today = useHydrated() ? todayPosition(timelineRange) : null;
 
   return (
     <section id="estudios" className="wrap education" aria-labelledby="estudios-titulo">

@@ -2,6 +2,7 @@ import "./footer.scss";
 import versions from "./versionsData";
 import { useLanguage } from "../../../context/useLanguage";
 import { useCordobaTime } from "../../../hooks/useCordobaTime";
+import { useHydrated } from "../../../hooks/useHydrated";
 import { contactData } from "../../../data/contactData";
 
 // Profile of the Sierras de Córdoba, drawn on a 1440×160 box
@@ -11,6 +12,7 @@ const RIDGE =
 const Footer = () => {
   const { t } = useLanguage();
   const time = useCordobaTime();
+  const year = useHydrated() ? `${new Date().getFullYear()} ` : "";
 
   return (
     <footer className="footer">
@@ -53,7 +55,7 @@ const Footer = () => {
           </nav>
 
           <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Nicolás Boscasso</p>
+            <p>{`© ${year}Nicolás Boscasso`}</p>
             <p className="footer-clock">
               Córdoba, <time>{time}</time>
             </p>

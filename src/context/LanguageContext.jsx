@@ -1,30 +1,24 @@
 import { useState, useEffect } from "react";
 import { LanguageContext } from "./languageContextValue";
 import { translations } from "./translations";
+import { languageUrl } from "../utils/languagePath";
 
-const getInitialLanguage = () => {
-  // 1. ?lang= in the URL wins, so the language is shareable
-  const fromUrl = new URLSearchParams(window.location.search).get("lang");
-  if (fromUrl === "en" || fromUrl === "es") return fromUrl;
-
-  // 2. then whatever the visitor picked last time
-  const stored = localStorage.getItem("language");
-  if (stored === "en" || stored === "es") return stored;
-
-  // 3. otherwise follow the browser
-  return navigator.language?.toLowerCase().startsWith("es") ? "es" : "en";
-};
-
-export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState(getInitialLanguage);
+// `initialLanguage` comes from the path, so it always matches the prerendered HTML.
+// Sending a visitor to their own language happens earlier, in index.html.
+export const LanguageProvider = ({ initialLanguage, children }) => {
+  const [language, setLanguage] = useState(initialLanguage);
 
   useEffect(() => {
-    localStorage.setItem("language", language);
+    try {
+      localStorage.setItem("language", language);
+    } catch {
+      // Storage blocked by the browser: the choice just isn't remembered
+    }
     document.documentElement.lang = language;
+    document.title = translations[language].meta.title;
 
-    // Keep ?lang= in sync so the current view can be copy-pasted
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", language);
+    // Keep the address in sync so the current view can be copy-pasted
+    const url = languageUrl(window.location.href, language, import.meta.env.BASE_URL);
     window.history.replaceState({}, "", url);
   }, [language]);
 

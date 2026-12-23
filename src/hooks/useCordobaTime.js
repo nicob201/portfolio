@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const formatter = new Intl.DateTimeFormat("es-AR", {
   timeZone: "America/Argentina/Cordoba",
@@ -9,14 +9,13 @@ const formatter = new Intl.DateTimeFormat("es-AR", {
 
 const currentTime = () => formatter.format(new Date());
 
-// "HH:MM" in Córdoba, refreshed often enough that the minute never lags much
-export const useCordobaTime = () => {
-  const [time, setTime] = useState(currentTime);
+// The prerendered HTML can't know the time, so it ships a placeholder of the same width
+const placeholder = () => "--:--";
 
-  useEffect(() => {
-    const id = setInterval(() => setTime(currentTime()), 15000);
-    return () => clearInterval(id);
-  }, []);
-
-  return time;
+const subscribe = (onChange) => {
+  const id = setInterval(onChange, 15000);
+  return () => clearInterval(id);
 };
+
+// "HH:MM" in Córdoba, refreshed often enough that the minute never lags much
+export const useCordobaTime = () => useSyncExternalStore(subscribe, currentTime, placeholder);
